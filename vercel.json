@@ -5,5 +5,8 @@
       "path": "/api/cron/purge-deleted-groups",
       "schedule": "0 3 * * *"
     }
+  ],
+  "regions": [
+    "fra1"
   ]
 }
