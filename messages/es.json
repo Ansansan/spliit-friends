@@ -520,5 +520,24 @@
     "updateTitle": "Actualización disponible",
     "updateDescription": "Hay una nueva versión de Spliit disponible.",
     "reload": "Recargar"
+  },
+  "Notifications": {
+    "title": "Notificaciones",
+    "offDescription": "Recibe un aviso en este dispositivo cuando alguien añada, edite o borre un gasto de este grupo.",
+    "onDescription": "Este dispositivo recibe un aviso cuando otra persona añade, edita o borra un gasto de este grupo.",
+    "pickYourself": "Consejo: elige primero quién eres en este grupo (pestaña Ajustes → Usuario activo), así no te avisará de tus propios cambios.",
+    "turnOn": "Activar notificaciones",
+    "turnOff": "Desactivar notificaciones",
+    "needsInstall": "En iPhone y iPad, primero añade esta app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio), ábrela desde ahí y luego activa las notificaciones.",
+    "unsupported": "Este navegador no puede recibir notificaciones.",
+    "denied": "Las notificaciones están bloqueadas para este sitio. Permítelas en los ajustes del navegador o del móvil y vuelve a intentarlo.",
+    "error": "Algo ha fallado. Inténtalo de nuevo."
+  },
+  "Unlock": {
+    "title": "Se necesita contraseña",
+    "description": "Este Spliit es privado. Escribe la contraseña que te pasó el grupo.",
+    "placeholder": "Contraseña",
+    "wrong": "Contraseña incorrecta. Inténtalo de nuevo.",
+    "submit": "Entrar"
   }
 }

@@ -5,6 +5,7 @@ import {
   RecurringExpenseLink,
 } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
+import { notifyExpenseChange } from '@/lib/push'
 import { randomId } from '@/lib/random'
 import { ExpenseFormValues, GroupFormValues } from '@/lib/schemas'
 
@@ -57,6 +58,13 @@ export async function createExpense(
     expenseId,
     data: expenseFormValues.title,
   })
+  notifyExpenseChange(
+    groupId,
+    ActivityType.CREATE_EXPENSE,
+    participantId,
+    expenseFormValues.title,
+    Number(expenseFormValues.amount),
+  )
 
   const isCreateRecurrence =
     expenseFormValues.recurrenceRule !== RecurrenceRule.NONE
@@ -122,6 +130,14 @@ export async function deleteExpense(
     expenseId,
     data: existingExpense?.title,
   })
+  if (existingExpense)
+    notifyExpenseChange(
+      groupId,
+      ActivityType.DELETE_EXPENSE,
+      participantId,
+      existingExpense.title,
+      Number(existingExpense.amount),
+    )
 
   await prisma.expense.delete({
     where: { id: expenseId },
@@ -232,6 +248,13 @@ export async function updateExpense(
     expenseId,
     data: expenseFormValues.title,
   })
+  notifyExpenseChange(
+    groupId,
+    ActivityType.UPDATE_EXPENSE,
+    participantId,
+    expenseFormValues.title,
+    Number(expenseFormValues.amount),
+  )
 
   const isDeleteRecurrenceExpenseLink =
     existingExpense.recurrenceRule !== RecurrenceRule.NONE &&

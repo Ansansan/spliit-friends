@@ -17,7 +17,7 @@
  * Bump CACHE_VERSION to invalidate all previously cached content on deploy.
  */
 
-const CACHE_VERSION = 'v1'
+const CACHE_VERSION = 'v2'
 const PRECACHE = `spliit-precache-${CACHE_VERSION}`
 const RUNTIME = `spliit-runtime-${CACHE_VERSION}`
 const IMAGE_CACHE = `spliit-images-${CACHE_VERSION}`
@@ -145,4 +145,48 @@ self.addEventListener('fetch', (event) => {
 // Allow the page to trigger an immediate activation of a waiting worker.
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting()
+})
+
+// Friends' instance: show push notifications about expense changes and open
+// the group when one is tapped.
+self.addEventListener('push', (event) => {
+  let data = {}
+  try {
+    data = event.data ? event.data.json() : {}
+  } catch {
+    data = { body: event.data ? event.data.text() : '' }
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'Spliit', {
+      body: data.body || '',
+      icon: '/android-chrome-192x192.png',
+      badge: '/android-chrome-192x192.png',
+      tag: data.tag,
+      data: { url: data.url || '/' },
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const url = new URL(
+    (event.notification.data && event.notification.data.url) || '/',
+    self.location.origin,
+  ).href
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({
+        type: 'window',
+        includeUncontrolled: true,
+      })
+      for (const client of windows) {
+        if ('focus' in client) {
+          await client.focus()
+          if ('navigate' in client) await client.navigate(url)
+          return
+        }
+      }
+      await self.clients.openWindow(url)
+    })(),
+  )
 })

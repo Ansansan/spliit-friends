@@ -591,5 +591,24 @@
     "updateTitle": "Update available",
     "updateDescription": "A new version of Spliit is available.",
     "reload": "Reload"
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "offDescription": "Get a notification on this device when someone adds, edits or deletes an expense in this group.",
+    "onDescription": "This device gets a notification when someone else adds, edits or deletes an expense in this group.",
+    "pickYourself": "Tip: choose who you are in this group first (Settings tab → Active user), so you are not notified of your own changes.",
+    "turnOn": "Turn on notifications",
+    "turnOff": "Turn off notifications",
+    "needsInstall": "On iPhone and iPad, first add this app to your Home Screen (Share → Add to Home Screen), open it from there, and then turn on notifications.",
+    "unsupported": "This browser cannot receive notifications.",
+    "denied": "Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.",
+    "error": "Something went wrong. Please try again."
+  },
+  "Unlock": {
+    "title": "Password needed",
+    "description": "This Spliit is private. Enter the password the group shared with you.",
+    "placeholder": "Password",
+    "wrong": "Wrong password. Try again.",
+    "submit": "Enter"
   }
 }

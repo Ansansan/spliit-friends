@@ -14,16 +14,17 @@ datasource db {
 }
 
 model Group {
-  id           String        @id
-  name         String
-  information  String?       @db.Text
-  currency     String        @default("$")
-  currencyCode String?
-  participants Participant[]
-  expenses     Expense[]
-  activities   Activity[]
-  createdAt    DateTime      @default(now())
-  deleteAt     DateTime?
+  id                String             @id
+  name              String
+  information       String?            @db.Text
+  currency          String             @default("$")
+  currencyCode      String?
+  participants      Participant[]
+  expenses          Expense[]
+  activities        Activity[]
+  createdAt         DateTime           @default(now())
+  deleteAt          DateTime?
+  pushSubscriptions PushSubscription[]
 }
 
 model Participant {
@@ -135,4 +136,23 @@ enum ActivityType {
   DELETE_EXPENSE
   SCHEDULE_GROUP_DELETION
   RESTORE_GROUP
+}
+
+// Friends' instance: one row per device and group that asked for push
+// notifications. participantId is who that device says it is, so it is not
+// notified of its own changes.
+model PushSubscription {
+  id            String   @id
+  group         Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId       String
+  participantId String?
+  endpoint      String   @db.Text
+  p256dh        String
+  auth          String
+  locale        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([endpoint, groupId])
+  @@index([groupId])
 }
